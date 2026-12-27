@@ -1,0 +1,3 @@
+mode,model,cap_mib,swap_max,build_exit,oom_kills,peak_cgroup_mib,build_wall_s,tokens_during_build,rss_returned_mib,shrink_from_low_ms,async_restore_ms,kv_exact,max_bf16_logit_err,replayed_tokens
+fixed-bf16,12-layer synthetic Gemma 4,1152,0,2,1,1152.0,0.484 (failed),0,0.0,--,--,--,--,--
+bellows-pressure,12-layer synthetic Gemma 4,1152,0,0,0,1076.6,1.394 (verified output),17,471.13,53.6,314.5 (2.05 ms dispatch),29/29,0.0,0

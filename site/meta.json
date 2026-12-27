@@ -1,0 +1,41 @@
+{
+  "kind": "project",
+  "title": "Bellows",
+  "gist": "A local language model should be able to hand RAM back under memory pressure and regain exact BF16 precision afterward, without restarting or replaying the KV cache. Bellows audits Gemma 4's KV-dependency boundary, packs zero-KV-write weights into a 16.5-bit lossless progressive layout, and reclaims OS-usable memory through anonymous unmapping and O_DIRECT refill.",
+  "summary": "Progressive-precision CPU runtime and evaluation suite for shrinking Gemma 4 under memory pressure and restoring exact BF16 without re-prefill.",
+  "repo": "https://github.com/abhaymettu/bellows",
+  "hero_image": {
+    "light": "docs/hero.svg",
+    "alt": "Isolated 1,152 MiB cgroup with zero swap running a 12-layer synthetic Gemma 4 model alongside four parallel g++ -O2 jobs. Under fixed BF16 (--fixed), inference receives SIGKILL (OOM kill) and Make stops (exit 2) at 0.48 s with 0 build tokens. Under Bellows (automatic pressure mode), unmapping the refinement plane (Q4 base stays resident) returns 471 MiB RSS in 53.6 ms, 17 tokens run during the build while Make passes (exit 0) in 1.39 s, and async reload finishes in 314.5 ms with 29/29 trace KV digests exact, 0.0 high-mode logit error, and 0 replayed tokens."
+  },
+  "headline_numbers": [
+    {
+      "label": "OS-visible RSS/PSS reclaimed on real Gemma 4 E4B (255.24 ms shrink in direct-I/O JSON run; 73.46–96.46 ms in 10-tok trial)",
+      "value": "3,495.94 MiB",
+      "command": "python -m eval.alternatives --snapshot \"$SNAPSHOT\" --artifact \"$ARTIFACT\" --out \"$OUT\" --methods native-tail --pressure auto --backing anon --cold-expand"
+    },
+    {
+      "label": "exact GPU recovery boundaries (0.0 logit error, 0 replay, NVIDIA L4)",
+      "value": "232 / 232",
+      "command": "python -m eval.edit_bench --colab --batch-size 4 --verify-all --out /content/edits"
+    },
+    {
+      "label": "RSS returned in isolated 1,152 MiB cgroup build (12-layer synthetic, 0 OOM)",
+      "value": "471.13 MiB",
+      "command": "python -m examples.pressure_demo --large --cap-mib 1152"
+    },
+    {
+      "label": "executable edits passed vs 2/60 static-q4 (9/60 bf16, 10/60 static-tail4)",
+      "value": "7–9 / 60",
+      "command": "python -m eval.edit_bench --colab --batch-size 4 --verify-all --out /content/edits"
+    }
+  ],
+  "site": {
+    "eyebrow": "Progressive BF16 runtime · Gemma 4 E4B · 60-edit benchmark · MIT",
+    "blurb": "Splits Gemma 4 E4B at its zero-KV-write boundary so a running model can unmap its refinement plane to return 3,495.94 MiB of OS-usable RAM on Linux CPU and reload exact BF16 via O_DIRECT with 0 replayed tokens. Verified across isolated synthetic C++ build survival and 420 executable single-function Python edit runs.",
+    "card": "Returns 3,495.94 MiB on CPU and restores exact BF16 across 232/232 GPU boundaries with 0 replay.",
+    "group": "ml",
+    "field": "ml",
+    "home": "reports"
+  }
+}

@@ -1,0 +1,7 @@
+mode,packed_payload_bytes,physical_reclaim_bytes
+bf16,9288882260,
+tail4,5775865940,
+full4,2613303380,
+full8,4935243860,
+progressive_high,9441622100,
+progressive_low,5775865940,

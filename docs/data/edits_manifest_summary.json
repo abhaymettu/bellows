@@ -1,0 +1,193 @@
+{
+  "synthetic": false,
+  "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.27.1",
+  "device": "NVIDIA L4",
+  "cuda": "13.0",
+  "attn": "eager",
+  "deterministic": true,
+  "codec_max_abs": {
+    "4": 0.0,
+    "8": 0.0
+  },
+  "source_sha256": "aef9618034ce85bc6f6924dc54b7a16485d83b8b20b34f91d65748bf8dc5468f",
+  "benchmark_sha256": "81eaebabe21e60757666072b43169961da5832463a2af2d6fabd4b9a798a8876",
+  "header_sha256": "3d3bfac0fbdf7bd65981df4033efb7690240a8fe6f92eb2f3e3846b289a6f994",
+  "writers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "reads": {
+    "24": 22,
+    "25": 22,
+    "26": 22,
+    "27": 22,
+    "28": 22,
+    "29": 23,
+    "30": 22,
+    "31": 22,
+    "32": 22,
+    "33": 22,
+    "34": 22,
+    "35": 23,
+    "36": 22,
+    "37": 22,
+    "38": 22,
+    "39": 22,
+    "40": 22,
+    "41": 23
+  },
+  "batch_size": 4,
+  "budget": 384,
+  "verify_all": true,
+  "tasks": [
+    "ledger",
+    "ttl_lru",
+    "shortest",
+    "chunk_lines",
+    "escaped_fields",
+    "interval_cut",
+    "trie_delete",
+    "csv_cells",
+    "money_split",
+    "rpn",
+    "median",
+    "runs",
+    "daily_buckets",
+    "patch",
+    "wildcard",
+    "versions",
+    "page_cursor",
+    "ready_wave",
+    "components",
+    "round_robin",
+    "frame_reader",
+    "limiter",
+    "window_peak",
+    "template",
+    "discounts",
+    "query",
+    "edit_distance",
+    "iso_duration",
+    "reservations",
+    "retry_queue",
+    "merge_logs",
+    "invert_index",
+    "aliases",
+    "batch_rename",
+    "assign_rooms",
+    "path_glob",
+    "tree_merge",
+    "ring_read",
+    "union_find",
+    "compress_ranges",
+    "debounce",
+    "diff_map",
+    "longest_run",
+    "priority_merge",
+    "paths",
+    "undo_stack",
+    "grid_route",
+    "weekday",
+    "utf8_chunks",
+    "index_search",
+    "min_cover",
+    "nearest",
+    "checkpoint",
+    "batch_pack",
+    "knapsack",
+    "aggregate",
+    "dedup_rows",
+    "route_match",
+    "ordered_tree",
+    "moving_mean"
+  ],
+  "eos": [
+    1,
+    50,
+    106
+  ],
+  "pad": 0,
+  "arms": [
+    "bf16",
+    "bellows-early",
+    "bellows-mid",
+    "bellows-multi",
+    "static-q4",
+    "static-tail4",
+    "full-q4-pressure"
+  ],
+  "windows": {
+    "bf16": [],
+    "bellows-early": [
+      [
+        16,
+        112
+      ]
+    ],
+    "bellows-mid": [
+      [
+        48,
+        144
+      ]
+    ],
+    "bellows-multi": [
+      [
+        24,
+        72
+      ],
+      [
+        104,
+        152
+      ]
+    ],
+    "static-q4": [],
+    "static-tail4": [],
+    "full-q4-pressure": [
+      [
+        48,
+        144
+      ]
+    ]
+  },
+  "memory": {
+    "active_payload_bytes": {
+      "bf16": 9288882260,
+      "tail4": 5775865940,
+      "full4": 2613303380,
+      "full8": 4935243860,
+      "progressive_high": 9441622100,
+      "progressive_low": 5775865940
+    },
+    "excluded_input_table_bytes": {
+      "embed_tokens.weight": 1342177280,
+      "embed_tokens_per_layer.weight": 5637144576
+    },
+    "physical_reclaim_bytes": null,
+    "method": "Dense decoded banks coexist. Packed payload only."
+  },
+  "prompt_count": 60
+}

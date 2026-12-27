@@ -1,0 +1,15 @@
+run_id,strategy,prompt,rss_released_mib,memavailable_delta_mib,cgroup_delta_mib,shrink_ms,restore_s,competitor_fault_s,replayed_tokens,max_abs_logit_err,kv_match_pct,notes
+runtime-10tok-direct,bellows-tail-direct,10-tok runtime trial,3495.94,+3338 to +3506,-3450 to -3551,73.46-96.46,3.31 sync / 3.25 async (0.50 ms dispatch),none,0,0.0,100,cgroup cold-restore peak +3444 to +3585 MiB; 5 tokens streamed mid-async (0->8->14->18->19 of 20 groups high); 0 swap; 0 MiB VmHWM growth; 1.16 high / 2.17 low tok/s
+json-44tok-direct,bellows-tail-direct,44-tok JSON (8 pred),3495.94,+3212.65,-3507.70,255.24,2.89 (cold O_DIRECT),2.67 (3495.02 MiB post-shrink),0,0.0,100,advertised eval.alternatives command; sampled RSS peak +0.73 MiB over H; 0 swap / 0 major faults
+json-44tok-cached,bellows-tail-cached,44-tok JSON (8 pred),3495.94,+3398.82,-3504.23,98.96,1.88 warm (1.86 warm / 5.46 cold pair),2.46 (3495.02 MiB post-shrink),0,0.0,100,buffered pread spiked cgroup memory.current +6771 MiB on cold restore
+debug-76tok-direct,bellows-tail-direct,76-tok debug,3495.94,--,--,175.97,2.89 (cold O_DIRECT),none,0,0.0,100,exact post-recovery logits and KV digests
+edit-713tok-direct,bellows-tail-direct,713-tok coding edit (2 cycles),3495.94,--,--,147.97-203.16,2.92-2.94 (cold O_DIRECT),none,0,0.0,100,2 full H->L->H cycles crossing sliding_window=512; all 5 recovered rows and every KV digest exact
+json-44tok-file,bellows-tail-file,44-tok JSON (8 pred),3496,-23,--,1347,--,none,0,0.0,100,rejected: file-backed mmap dropped RSS but MemAvailable changed -23 MiB
+json-44tok-naive,naive-full-swap,44-tok JSON (8 pred),6643,--,--,--,--,none,0,5.328125,0,corrupted every post-recovery KV digest despite matching greedy top-1
+json-44tok-repair,full-shrink-suffix-repair,44-tok JSON (8 pred),6643,--,--,--,8.15 (3-tok suffix),none,3,0.0,100,matched 8-prediction prompt; exact recovery
+long-53pred-repair,full-shrink-suffix-repair,53-pred long suffix run,6643,--,--,--,51.73 (48-tok suffix),none,48,0.0,100,separate longer suffix-repair run
+json-44tok-reload,unload-reload-replay,44-tok JSON (8 pred),in-process unload,--,--,--,42.30 restore (+26.78 first switch),none,93,0.0,100,in-process model+cache unload and replay across both switches (93 tokens total)
+json-44tok-paging,os-demand-paging,44-tok JSON (8 pred),8866,+404,--,--,16.87 (first token incl eviction),none,0,0.0,100,madvise/fadvise without shrink; re-faulted 9.29 GB with 1246 major faults
+json-44tok-static-q8,static-q8,44-tok JSON (8 pred),fixed,--,--,--,--,none,0,mean KL 7.3e-5,--,permanent quantization
+json-44tok-static-q4,static-q4,44-tok JSON (8 pred),fixed,--,--,--,--,none,0,mean KL 3.06e-3,--,permanent quantization
+json-44tok-static-2bit,static-2bit,44-tok JSON (8 pred),fixed,--,--,--,--,none,0,collapsed (0/8 top-1),--,permanent quantization

@@ -1,0 +1,46 @@
+# moving_mean (debug) — bf16 vs bellows-early
+# bf16: passed=True, stop=eos, emitted_tokens=146
+# bellows-early: passed=False, stop=budget, emitted_tokens=384, first_diverge_step_vs_bf16=28, recovery=[{'step': 112, 'oracle_tokens': 375, 'kv_match': True, 'max_abs': 0.0, 'kl': 0.0}], failure_kind=syntax_error, stderr='IndentationError unexpected indent (<unknown>, line 6)'
+
+=== bf16 extracted_code ===
+def moving(values, width):
+    if width <= 0:
+        raise ValueError("Width must be positive")
+
+    results = []
+    window = deque(maxlen=width)
+
+    for value in values:
+        window.append(value)
+
+        current_window_values = [v for v in window if v is not None]
+
+        if not current_window_values:
+            results.append(None)
+        else:
+            mean = sum(current_window_values) / len(current_window_values)
+            results.append(mean)
+
+    return results
+
+=== bellows-early extracted_code (first 20 lines) ===
+def moving(values, width):
+    if width <= 0:
+        raise ValueError("Width must be positive")
+
+    results = []
+     window = deque(maxlen=width)
+
+    for i, value in enumerate(values):
+        # Add the current value to the window
+        window.append(value)
+
+        # Determine the current window for calculation
+        # The window should conceptually cover the last 'width' positions,
+        # including None positions if the stream hasn't filled up.
+        # Since we are processing a stream, the effective window size is min(i+1, width).
+
+        # We need to consider the conceptual window of size 'width' ending at 'i'.
+        # The actual elements in the deque are the last min(i+1, width) elements.
+
+        # To handle the "including None positions" requirement for the *full* width,

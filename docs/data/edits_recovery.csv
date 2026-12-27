@@ -1,0 +1,7 @@
+arm,subset,n,checked_tasks,events,kv_matches,kv_match_rate,max_abs,max_kl,mean_kl,replayed_tokens
+bellows-early,all,60,59,59,59,1,0.0,0.0,0.0,0
+bellows-early,diverged_low_ge20,58,58,58,58,1,0.0,0.0,0.0,0
+bellows-mid,all,60,57,57,57,1,0.0,0.0,0.0,0
+bellows-mid,diverged_low_ge20,58,56,56,56,1,0.0,0.0,0.0,0
+bellows-multi,all,60,60,116,116,1,0.0,0.0,0.0,0
+bellows-multi,diverged_low_ge20,59,59,115,115,1,0.0,0.0,0.0,0
